@@ -49,7 +49,7 @@
 
 ### Подключим jQuery
 
-Я уже говорил, что в качестве библиотеки для работы  с DOM, Nali из коробки использует [jBone](https://github.com/kupriyanenko/jbone), но при необходимости её легко можно заменить любой другой библиотекой с jQuery-подобным синтаксисом. В нашем приложении мы будем использовать несколько jQuery плагинов, поэтому нам потребуется и сам jQuery, скачаем сжатую версию и расположим её по адресу `vendor/client/javascripts/jquery.min.js`, после чего подключим её. Открываем `app/client/javascripts/application.js.coffee`
+В качестве библиотеки для работы  с DOM, Nali из коробки использует [jBone](https://github.com/kupriyanenko/jbone), но при необходимости её легко можно заменить любой другой библиотекой с jQuery-подобным синтаксисом. В нашем приложении мы будем использовать несколько jQuery плагинов, поэтому нам потребуется и сам jQuery, скачаем сжатую версию и расположим её по адресу `vendor/client/javascripts/jquery.min.js`, после чего подключим её. Открываем `app/client/javascripts/application.js.coffee`
 
 ```coffeescript
 #= require nali
