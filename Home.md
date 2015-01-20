@@ -2985,7 +2985,7 @@ Nali.View.NoticeInfo.expand
 Для хранения фотографий мы будем использовать сервис [Cloudinary](http://cloudinary.com). Этот сервис бесплатно предоставляет 2GB для хранения изображений. Для взаимодействия с хранилищем имеется **gem cloudinary**. Добавляем его в наш **Gemfile** и производим установку. После регистрации на сервисе в разделе **Dashboard > Account Details** мы увидим 3 жизненно важных параметра - **Cloud name**, **API Key**, **API Secret**, выносим их в наш инициализатор `config/initializers/app_env_vars.rb`
 
 ```ruby
-ENV[ 'CLOUDINARY_CLOUD' ]  = 'isite-im'
+ENV[ 'CLOUDINARY_CLOUD' ]  = 'anonim-am'
 ENV[ 'CLOUDINARY_KEY' ]    = '685685345346'
 ENV[ 'CLOUDINARY_SECRET' ] = 'lkjnFLkjosdf7fds9SDFlknj4_L70'
 # здесь уже находятся секретные ключи почты
@@ -3004,7 +3004,7 @@ end
 ```
 На будущее создаем эти переменные в production окружении на heroku
 
-	 heroku config:set CLOUDINARY_CLOUD=isite-im
+	 heroku config:set CLOUDINARY_CLOUD=anonim-am
 	 heroku config:set CLOUDINARY_KEY=685685345346
 	 heroku config:set CLOUDINARY_SECRET=lkjnFLkjosdf7fds9SDFlknj4_L70
 
@@ -3162,7 +3162,7 @@ Nali.Model.extend Photo:
     # лишнее будет обрезано, это пригодится для превьюшек
     [ m, w, h ] = if limit then [ 'limit',        Math.floor( width ), Math.floor( height ) ]
     else                        [ 'fill,g_faces', Math.ceil( width ),  Math.ceil( height )  ]
-    'http://res.cloudinary.com/isite-im/image/upload/c_' + m + ',w_' + w + ',h_' + h + '/' + @secret + '.jpg'
+    'http://res.cloudinary.com/anonim-am/image/upload/c_' + m + ',w_' + w + ',h_' + h + '/' + @secret + '.jpg'
 ```
 
 **Загрузка фотографий**
@@ -3852,7 +3852,7 @@ Nali.View.extend UserFace:
     face: ->
       # если есть аватар вставляем его, если нет вставляем картинку-образ
       if @getMy( 'avatar' )?
-        '<span class="avatar" style="background-image: url(http://res.cloudinary.com/isite-im/image/upload/' + @my.avatar + '.jpg)"></span>'
+        '<span class="avatar" style="background-image: url(http://res.cloudinary.com/anonim-am/image/upload/' + @my.avatar + '.jpg)"></span>'
       else
         '<i class="faceicon-' + @getMy( 'gender' ) + @getMy( 'image' ) + '"></i>'
 ```
@@ -4234,4 +4234,9 @@ group :production do
   gem 'pg'
 end
 ```
+Кроме того, для запуска сервера в production-окружении в корне нужно создать файл с именем `Procfile` следующего содержания
+```
+web: bundle exec thin --max-conns 3000 --max-persistent-conns 1500 start -p $PORT
+```
+
 Далее мы делаем коммит, пушим наше приложение на сервер и запускаем миграции. После того, как таблицы будут созданы, наше приложение будет полностью готово к использованию.
