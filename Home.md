@@ -183,7 +183,7 @@ $violet-dark:  #8E44AD
 ```html
 <div class="HomeIndex { @color }">
   <div class="logo">
-    <div>iSite.im</div>
+    <div>anonim.am</div>
     <div>сервис анонимного общения</div>
   </div>
   <div class="colors">
@@ -208,7 +208,7 @@ $violet-dark:  #8E44AD
 ```html
 <div class="HomeIndex { @color }">
   <div class="logo">
-    <div>iSite.im</div>
+    <div>anonim.am</div>
     <div>сервис анонимного общения</div>
   </div>
   <div class="colors">
@@ -1216,7 +1216,7 @@ Nali.View.extend UserEmail:
 
 **Настраиваем серверную часть**
 
-Для отправки email будем использовать **gem mail**, добавим его в **Gemfile**. В будущем мы разместим наше приложение на [Heroku](https://www.heroku.com/). Создаем там аккаунт, связываем его с локальным git-репозиторием, добавляем аддон `SendGrid`. К своему аккаунту я дополнительно привязал домен isite.im, который уже год у меня был ничем не занят. Теперь если в консоли выполнить 
+Для отправки email будем использовать **gem mail**, добавим его в **Gemfile**. В будущем мы разместим наше приложение на [Heroku](https://www.heroku.com/). Создаем там аккаунт, связываем его с локальным git-репозиторием, добавляем аддон `SendGrid`. К своему аккаунту я дополнительно зарегистрировал и привязал домен anonim.am. Теперь если в консоли выполнить 
 
 	$ heroku config
 
@@ -1252,9 +1252,9 @@ end
   <b style="">Здравствуйте, <%= @user.name %>!</b>
   <div style="">
     <p style="">
-      Чтобы войти в свой аккаунт на сервисе анонимного общения iSite.im, нажмите кнопку
+      Чтобы войти в свой аккаунт на сервисе анонимного общения anonim.am, нажмите кнопку
     </p>
-    <a href="http://isite.im/user/auth/<%= @user.token %>" style="" target="_blank">Войти</a>
+    <a href="http://anonim.am/user/auth/<%= @user.token %>" style="" target="_blank">Войти</a>
   </div>
 </div>
 ```
@@ -1308,8 +1308,8 @@ class UsersController < ApplicationController
       # рендерим тело сообщения
       Mail.deliver do
         to      email
-        from    'Сервис анонимного общения <robot@isite.im>'
-        subject 'Кнопка автологина ( iSite.im )'
+        from    'Сервис анонимного общения <robot@anonim.am>'
+        subject 'Кнопка автологина ( anonim.am )'
         html_part do
           content_type 'text/html; charset=UTF-8'
           body email_body
@@ -1371,7 +1371,7 @@ Nali.View.extend UserBookmark:
 
   onShow: ->
     # при показе вида 
-    @Application.setTitle 'iSite.im'
+    @Application.setTitle 'anonim.am'
     # меняем заголовок - он будет заголовком закладки
     @Router.changeUrl 'user/auth/' + @Cookie.get 'token'
     # меняем адрес в адресной строке на адрес автологина
