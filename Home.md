@@ -1533,6 +1533,9 @@ User:
     my_clients { |client| client.call_method( :logout, self ).reset }
     # всем подключенным клиентам отправляем команду на вызов метода
     # logout в текущей модели, сбрасываем клиент к дефолтному состоянию
+    self.dialogs.each { |dialog| dialog.destroy }
+    # удаляем за собой все диалоги, они в свою очередь удалят контакты, сообщения
+    # и, прикрепленные к ним, фотографии
   end
 ```
 Проверяем - все отлично! С разделом настроек мы закончили!
@@ -1901,7 +1904,7 @@ class User < ActiveRecord::Base
   # имеет много контактов
   has_many :contacts_users, through: :contacts, source: :contact
   # имеет много юзеров "сквозь" контакты
-  has_many :dialogs,        through: :contacts, dependent: :destroy
+  has_many :dialogs,        through: :contacts
   # имеет много диалогов "сквозь" контакты
 
   # ...
